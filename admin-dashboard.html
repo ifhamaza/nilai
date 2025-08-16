@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Sistem Nilai Sekolah</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> SekolahKu</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="students.html"><i class="fas fa-users"></i> Data Siswa</a></li>
+                    <li><a href="#teachers"><i class="fas fa-chalkboard-teacher"></i> Data Guru</a></li>
+                    <li><a href="#classes"><i class="fas fa-school"></i> Data Kelas</a></li>
+                    <li><a href="#subjects"><i class="fas fa-book"></i> Mata Pelajaran</a></li>
+                    <li><a href="#grades"><i class="fas fa-chart-bar"></i> Nilai</a></li>
+                    <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>Dashboard Admin</h1>
+                    <p>Selamat datang di Sistem Manajemen Nilai Sekolah</p>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="admin-name">Administrator</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Statistics Cards -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-students">0</h3>
+                            <p>Total Siswa</p>
+                        </div>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Aktif</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-subjects">0</h3>
+                            <p>Total Mata Pelajaran</p>
+                        </div>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Tersedia</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-teachers">0</h3>
+                            <p>Total Guru</p>
+                        </div>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Aktif</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-classes">0</h3>
+                            <p>Total Kelas</p>
+                        </div>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Tahun Ajaran 2024/2025</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Homeroom Teachers Section -->
+            <section class="teachers-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users-cog"></i> Wali Kelas</h2>
+                    <p>Daftar wali kelas untuk tahun ajaran 2024/2025</p>
+                </div>
+                <div class="teachers-grid" id="homeroom-teachers">
+                    <!-- Data will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Recent Students Section -->
+            <section class="recent-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-plus"></i> Siswa Baru</h2>
+                    <p>Siswa yang baru ditambahkan</p>
+                </div>
+                <div class="recent-table">
+                    <table id="recent-students-table">
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Nama</th>
+                                <th>Kelas</th>
+                                <th>Tanggal Daftar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <div class="section-header">
+                    <h2><i class="fas fa-bolt"></i> Aksi Cepat</h2>
+                </div>
+                <div class="actions-grid">
+                    <a href="students.html" class="action-card">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Tambah Siswa</span>
+                    </a>
+                    <a href="teachers.html" class="action-card">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Tambah Guru</span>
+                    </a>
+                    <a href="classes.html" class="action-card">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Tambah Kelas</span>
+                    </a>
+                    <a href="subjects.html" class="action-card">
+                        <i class="fas fa-book-medical"></i>
+                        <span>Tambah Mata Pelajaran</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Memuat data...</p>
+        </div>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
